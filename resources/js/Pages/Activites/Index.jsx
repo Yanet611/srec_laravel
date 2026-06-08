@@ -2,11 +2,7 @@ import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, router } from '@inertiajs/react';
 import { StatusBadge, EmptyState, Pagination } from '@/Components/Ui';
 import { useState } from 'react';
-import {
-    Activity, Plus, Search, Filter, X,
-    GraduationCap, FlaskConical, ArrowLeftRight,
-    Mic2, BookOpen, LayoutGrid, CalendarDays, MapPin
-} from 'lucide-react';
+import { Activity, ArrowLeftRight, BookOpen, CalendarDays, Filter, FlaskConical, GraduationCap, LayoutGrid, MapPin, Mic2, Plus, Search, X } from 'lucide-react';
 
 const TYPE_META = {
     formation:   { icon: GraduationCap, color: 'text-blue-400',    bg: 'bg-blue-600/10',    label: 'Formation' },
@@ -14,7 +10,7 @@ const TYPE_META = {
     echange:     { icon: ArrowLeftRight,color: 'text-emerald-400', bg: 'bg-emerald-600/10', label: 'Échange' },
     conference:  { icon: Mic2,          color: 'text-amber-400',   bg: 'bg-amber-600/10',   label: 'Conférence' },
     stage:       { icon: BookOpen,      color: 'text-orange-400',  bg: 'bg-orange-600/10',  label: 'Stage' },
-    autre:       { icon: LayoutGrid,    color: 'text-slate-400',   bg: 'bg-slate-600/10',   label: 'Autre' },
+    autre:       { icon: LayoutGrid,    color: 'text-slate-500',   bg: 'bg-slate-600/10',   label: 'Autre' },
 };
 
 const STATUT_COLORS = {
@@ -112,7 +108,7 @@ export default function Index({ activites, conventions, filtres }) {
                                         <TypeIcon size={20} className={meta.color} />
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                        <h3 className="font-semibold text-white text-sm truncate group-hover:text-srec-300 transition-colors">{a.titre}</h3>
+                                        <h3 className="font-semibold text-slate-100 text-sm truncate group-hover:text-srec-300 transition-colors">{a.titre}</h3>
                                         <p className="text-xs text-slate-500 truncate mt-0.5">{a.convention?.reference} — {a.convention?.partenaire?.nom}</p>
                                         <div className="flex items-center gap-2 mt-2 flex-wrap">
                                             <span className="chip">{meta.label}</span>

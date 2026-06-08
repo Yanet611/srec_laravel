@@ -37,7 +37,6 @@ class DemoDataSeeder extends Seeder
             [
                 'numero'       => 'SREC-2026-001',
                 'objet'        => 'Nouvelle proposition de partenariat avec UADB',
-                'sens'         => 'entrant',
                 'type'         => 'demande_partenariat',
                 'date_courrier' => '2026-05-10',
                 'expediteur'   => 'Université Alioune Diop de Bambey',
@@ -48,7 +47,6 @@ class DemoDataSeeder extends Seeder
             [
                 'numero'       => 'SREC-2026-002',
                 'objet'        => 'Invitation au colloque international sur l\'IA',
-                'sens'         => 'entrant',
                 'type'         => 'invitation',
                 'date_courrier' => '2026-05-12',
                 'expediteur'   => 'Ministère de l\'Enseignement Supérieur',
@@ -59,7 +57,6 @@ class DemoDataSeeder extends Seeder
             [
                 'numero'       => 'SREC-2026-003',
                 'objet'        => 'Projet d\'accord cadre - Université de Montréal',
-                'sens'         => 'entrant',
                 'type'         => 'demande_convention',
                 'date_courrier' => '2026-05-14',
                 'expediteur'   => 'Université de Montréal',
@@ -69,19 +66,7 @@ class DemoDataSeeder extends Seeder
             ],
             [
                 'numero'       => 'SREC-2026-004',
-                'objet'        => 'Demande d\'informations sur les mobilités ERASMUS',
-                'sens'         => 'entrant',
-                'type'         => 'information',
-                'date_courrier' => '2026-05-15',
-                'expediteur'   => 'Campus France',
-                'destinataire' => 'SREC - UGANC',
-                'soumis_par'   => $secretariat->id,
-                'statut'       => 'soumis_directrice',
-            ],
-            [
-                'numero'       => 'SREC-2026-005',
                 'objet'        => 'Renouvellement de convention AUF',
-                'sens'         => 'entrant',
                 'type'         => 'demande_convention',
                 'date_courrier' => '2026-05-16',
                 'expediteur'   => 'Agence Universitaire de la Francophonie',
@@ -194,7 +179,7 @@ class DemoDataSeeder extends Seeder
                 'intitule'       => 'Protocole d\'accord pour le programme BOURSE OIF',
                 'type'           => 'protocole',
                 'creee_par'      => $directrice->id,
-                'statut'         => 'soumise_recteur',
+                'statut'         => 'soumise_directrice',
                 'description'    => 'Protocole pour l\'attribution de bourses aux étudiants guinéens dans l\'espace francophone.',
             ],
         ];

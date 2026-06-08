@@ -21,6 +21,7 @@ Route::get('/', fn() => redirect()->route('login'));
 // ── Authentifiés ──────────────────────────────────────────────────────────────
 Route::middleware(['auth', 'verified'])->group(function () {
 
+
     // Dashboard par rôle
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/recteur', [DashboardController::class, 'recteur'])
@@ -31,12 +32,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Courriers — création & modification : secrétariat uniquement
     Route::group(['middleware' => ['role:secretariat']], function () {
         Route::resource('courriers', CourrierController::class)->only(['create', 'store', 'edit', 'update']);
-        Route::get('courriers/convocation/{rendez_vous}', [CourrierController::class, 'convocationRdv'])
-            ->name('courriers.convocation');
     });
 
     // Courriers — consultation & statuts : tous les rôles
     Route::group(['middleware' => ['role:admin|directrice|recteur|secretariat']], function () {
+        Route::get('courriers/export/csv', [CourrierController::class, 'exportCsv'])->name('courriers.export.csv');
         Route::resource('courriers', CourrierController::class)->only(['index', 'show']);
         Route::post('courriers/{courrier}/statut', [CourrierController::class, 'changerStatut'])
             ->name('courriers.statut');
@@ -44,12 +44,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
             ->name('courriers.archiver');
     });
 
+
     // Partenaires — création & modification : directrice uniquement (pas le recteur)
     Route::group(['middleware' => ['role:admin|directrice']], function () {
         Route::resource('partenaires', PartenaireController::class)->only(['create', 'store', 'edit', 'update']);
     });
-    // Partenaires — lecture : directrice et recteur
-    Route::group(['middleware' => ['role:admin|directrice|recteur']], function () {
+    // Partenaires — lecture : directrice et recteur et secretariat
+    Route::group(['middleware' => ['role:admin|directrice|recteur|secretariat']], function () {
         Route::resource('partenaires', PartenaireController::class)->only(['index', 'show']);
     });
 
@@ -59,9 +60,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('conventions/brouillon/{courrier}', [ConventionController::class, 'genererBrouillon'])
             ->name('conventions.brouillon');
     });
-    // Conventions — lecture & actions de statut : directrice et recteur
-    Route::group(['middleware' => ['role:admin|directrice|recteur']], function () {
+    // Conventions — lecture : directrice, recteur et secretariat
+    Route::group(['middleware' => ['role:admin|directrice|recteur|secretariat']], function () {
         Route::resource('conventions', ConventionController::class)->only(['index', 'show']);
+    });
+    // Conventions — actions de statut : directrice et recteur
+    Route::group(['middleware' => ['role:admin|directrice|recteur']], function () {
         Route::post('conventions/{convention}/statut', [ConventionController::class, 'changerStatut'])
             ->name('conventions.statut');
         Route::post('conventions/{convention}/signer', [ConventionController::class, 'signer'])
@@ -83,7 +87,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     // Rendez-vous & Rapports
-    Route::group(['middleware' => ['role:admin|directrice']], function () {
+    Route::group(['middleware' => ['role:admin|directrice|secretariat']], function () {
         Route::resource('rendez-vous', RendezVousController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::post('rendez-vous/{rendez_vou}/rapport', [RendezVousController::class, 'storeRapport'])
             ->name('rendez-vous.rapport');
@@ -97,13 +101,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Archives
     Route::get('/archives', [ArchiveController::class, 'index'])
         ->name('archives.index')
-        ->middleware('role:admin|directrice');
+        ->middleware('role:admin|directrice|secretariat');
 
     // Administration (utilisateurs & logs) — réservé admin
     Route::group(['middleware' => ['role:admin']], function () {
         Route::resource('users', UserController::class)->except(['show']);
         Route::get('/logs', [LogController::class, 'index'])->name('logs.index');
     });
+
+    // Notifications — page web Inertia
+    Route::get('/notifications', [NotificationController::class, 'showAll'])->name('notifications.all');
 
     // Notifications (JSON)
     Route::prefix('api')->group(function () {

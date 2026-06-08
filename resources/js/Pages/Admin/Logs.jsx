@@ -1,7 +1,7 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head, router } from '@inertiajs/react';
 import { useState } from 'react';
-import { Activity, Search, Filter, X, Shield, Clock, User as UserIcon, FileText } from 'lucide-react';
+import { Activity, Clock, FileText, Filter, Search, Shield, UserIcon, X } from 'lucide-react';
 import { Pagination, EmptyState } from '@/Components/Ui';
 
 const ACTION_COLORS = {
@@ -9,8 +9,8 @@ const ACTION_COLORS = {
     'updated': 'bg-blue-500/10 text-blue-400 border-blue-500/20',
     'deleted': 'bg-red-500/10 text-red-400 border-red-500/20',
     'statut_change': 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-    'archived': 'bg-slate-500/10 text-slate-400 border-slate-500/20',
-    'default': 'bg-white/5 text-slate-300 border-white/10'
+    'archived': 'bg-slate-500/10 text-slate-500 border-slate-500/20',
+    'default': 'bg-white/5 border border-white/10/5 border border-white/10 text-slate-300 border-white/[0.08]'
 };
 
 const ACTION_LABELS = {
@@ -91,7 +91,7 @@ export default function Logs({ logs, filtres, users }) {
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
-                                <tr className="border-b border-white/10 bg-white/5">
+                                <tr className="border-b border-white/[0.08] bg-white/5 border border-white/10">
                                     <th className="p-4 text-xs font-semibold text-slate-300 uppercase tracking-wider">Date & Heure</th>
                                     <th className="p-4 text-xs font-semibold text-slate-300 uppercase tracking-wider">Utilisateur</th>
                                     <th className="p-4 text-xs font-semibold text-slate-300 uppercase tracking-wider">Action</th>
@@ -101,7 +101,7 @@ export default function Logs({ logs, filtres, users }) {
                             </thead>
                             <tbody className="divide-y divide-white/5 text-sm">
                                 {logs.data.map(log => (
-                                    <tr key={log.id} className="hover:bg-white/5 transition-colors group">
+                                    <tr key={log.id} className="hover:bg-white/5 border border-white/10 transition-colors group">
                                         <td className="p-4 whitespace-nowrap">
                                             <div className="flex items-center gap-2 text-slate-300">
                                                 <Clock size={14} className="text-slate-500" />
@@ -115,7 +115,7 @@ export default function Logs({ logs, filtres, users }) {
                                                     <UserIcon size={12} className="text-srec-300" />
                                                 </div>
                                                 <div>
-                                                    <p className="font-medium text-white">{log.user}</p>
+                                                    <p className="font-medium text-slate-100">{log.user}</p>
                                                     <p className="text-[10px] text-slate-500 uppercase">{log.user_role ?? 'Système'}</p>
                                                 </div>
                                             </div>
@@ -131,12 +131,12 @@ export default function Logs({ logs, filtres, users }) {
                                                 {log.entite_nom}
                                             </div>
                                         </td>
-                                        <td className="p-4 text-slate-400 min-w-64">
+                                        <td className="p-4 text-slate-500 min-w-64">
                                             {log.ancien_statut && log.nouveau_statut && (
                                                 <div className="flex items-center gap-2 text-xs mb-1">
                                                     <span className="text-slate-500 line-through">{log.ancien_statut}</span>
                                                     <span className="text-slate-600">→</span>
-                                                    <span className="text-white">{log.nouveau_statut}</span>
+                                                    <span className="text-slate-100">{log.nouveau_statut}</span>
                                                 </div>
                                             )}
                                             {log.commentaire && (

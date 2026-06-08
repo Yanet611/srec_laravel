@@ -35,9 +35,9 @@ class AlertesQuotidiennes extends Command
         $today = Carbon::today();
         $alreadyNotified = [];
 
-        // Conventions actives avec une date de fin définie
+        // Conventions actives (approuvées ou signées) avec une date de fin définie
         $conventions = Convention::with('partenaire')
-            ->where('statut', 'approuvee')
+            ->whereIn('statut', ['approuvee', 'signee'])
             ->whereNotNull('date_fin')
             ->where('archive', false)
             ->get();

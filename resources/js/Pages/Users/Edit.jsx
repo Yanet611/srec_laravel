@@ -62,21 +62,21 @@ export default function Edit({ user, roles }) {
                                 <UserCog size={20} className="text-srec-400" />
                             </div>
                             <div>
-                                <p className="text-sm font-semibold text-white">Identité</p>
+                                <p className="text-sm font-semibold text-slate-100">Identité</p>
                                 <p className="text-xs text-slate-500">Modifiez les informations du compte</p>
                             </div>
                         </div>
 
                         <div className="flex items-center gap-6 pb-2">
                             <div className="relative group">
-                                <div className="w-16 h-16 rounded-full bg-slate-800 p-0.5 border border-white/10 group-hover:border-srec-400/50 transition-colors shadow-lg overflow-hidden flex items-center justify-center">
+                                <div className="w-16 h-16 rounded-full bg-slate-800 p-0.5 border border-white/[0.08] group-hover:border-srec-400/50 transition-colors shadow-lg overflow-hidden flex items-center justify-center">
                                     {data.avatar ? (
                                         <img src={URL.createObjectURL(data.avatar)} className="w-full h-full rounded-full object-cover" alt="Preview" />
                                     ) : (
                                         <img src={user.avatar_url} className="w-full h-full rounded-full object-cover" alt={user.name} />
                                     )}
                                 </div>
-                                <label className="absolute inset-0 flex items-center justify-center bg-black/50 text-white opacity-0 group-hover:opacity-100 cursor-pointer rounded-full transition-opacity text-[10px] font-medium text-center leading-tight p-1">
+                                <label className="absolute inset-0 flex items-center justify-center bg-black/50 text-slate-100 opacity-0 group-hover:opacity-100 cursor-pointer rounded-full transition-opacity text-[10px] font-medium text-center leading-tight p-1">
                                     Modifier
                                     <input type="file" className="hidden" accept="image/*" onChange={e => setData('avatar', e.target.files[0])} />
                                 </label>

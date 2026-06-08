@@ -2,7 +2,7 @@ import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, useForm, router } from '@inertiajs/react';
 import { StatusBadge, EmptyState, Pagination } from '@/Components/Ui';
 import { useState } from 'react';
-import { Calendar, Plus, MapPin, FileText, CheckCircle, Mail, List, X, ChevronLeft, ChevronRight, Clock } from 'lucide-react';
+import { Calendar, CheckCircle, ChevronLeft, ChevronRight, Clock, FileText, List, Mail, MapPin, Plus, X } from 'lucide-react';
 
 const STATUT_COLORS = { planifie: 'blue', realise: 'green', annule: 'red' };
 const STATUT_LABELS = { planifie: 'Planifié', realise: 'Réalisé', annule: 'Annulé' };
@@ -16,13 +16,13 @@ const CreateModal = ({ isOpen, onClose, courriers }) => {
     if (!isOpen) return null;
     const submit = e => { e.preventDefault(); post(route('rendez-vous.store'), { onSuccess: () => { reset(); onClose(); } }); };
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-            <div className="card-glass w-full max-w-lg p-6 animate-slide-up">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60  p-4">
+            <div className="card-glass w-full max-w-lg p-6 animate-">
                 <div className="flex items-center justify-between mb-5">
-                    <h3 className="text-lg font-semibold text-white flex items-center gap-2">
+                    <h3 className="text-lg font-semibold text-slate-100 flex items-center gap-2">
                         <Calendar size={18} className="text-srec-400" /> Planifier un Rendez-vous
                     </h3>
-                    <button onClick={onClose} className="text-slate-400 hover:text-white"><X size={20} /></button>
+                    <button onClick={onClose} className="text-slate-500 hover:text-slate-100"><X size={20} /></button>
                 </div>
                 <form onSubmit={submit} className="space-y-4">
                     <div className="form-group">
@@ -110,7 +110,7 @@ function CalendarView({ rdvList, onNew }) {
             {/* Nav mois */}
             <div className="flex items-center justify-between mb-6">
                 <button onClick={prev} className="btn-ghost p-2"><ChevronLeft size={16} /></button>
-                <h3 className="text-base font-semibold text-white">{MOIS_FR[month]} {year}</h3>
+                <h3 className="text-base font-semibold text-slate-100">{MOIS_FR[month]} {year}</h3>
                 <button onClick={next} className="btn-ghost p-2"><ChevronRight size={16} /></button>
             </div>
 
@@ -122,7 +122,7 @@ function CalendarView({ rdvList, onNew }) {
             </div>
 
             {/* Cellules */}
-            <div className="grid grid-cols-7 gap-px bg-white/5 rounded-xl overflow-hidden">
+            <div className="grid grid-cols-7 gap-px bg-white/5 border border-white/10/5 border border-white/10 rounded-xl overflow-hidden">
                 {cells.map((day, idx) => {
                     if (!day) return <div key={idx} className="bg-srec-950/60 min-h-[80px]" />;
                     const key = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
@@ -133,7 +133,7 @@ function CalendarView({ rdvList, onNew }) {
                             className={`bg-srec-950/60 min-h-[80px] p-1.5 relative group cursor-default ${isToday ? 'ring-1 ring-inset ring-srec-500/50' : ''}`}
                         >
                             <span className={`text-xs font-medium block text-right mb-1 w-6 h-6 flex items-center justify-center rounded-full ml-auto
-                                ${isToday ? 'bg-srec-500 text-white' : 'text-slate-500'}`}>
+                                ${isToday ? 'bg-srec-500 text-slate-100' : 'text-slate-500'}`}>
                                 {day}
                             </span>
                             <div className="space-y-0.5">
@@ -161,8 +161,8 @@ function CalendarView({ rdvList, onNew }) {
                             {tooltip && rdvs.some(r => r.id === tooltip.id) && (
                                 <div className="absolute z-20 left-0 top-full mt-1 w-56 card-glass p-3 shadow-2xl text-xs space-y-1.5 border border-srec-500/30"
                                     onClick={e => e.stopPropagation()}>
-                                    <p className="font-semibold text-white">{tooltip.courrier?.objet || '—'}</p>
-                                    <p className="text-slate-400 font-mono">{tooltip.courrier?.numero}</p>
+                                    <p className="font-semibold text-slate-100">{tooltip.courrier?.objet || '—'}</p>
+                                    <p className="text-slate-500 font-mono">{tooltip.courrier?.numero}</p>
                                     <div className="flex items-center gap-1.5 text-slate-300">
                                         <Clock size={10} /> {new Date(tooltip.date_heure).toLocaleString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
                                     </div>
@@ -170,7 +170,7 @@ function CalendarView({ rdvList, onNew }) {
                                     <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] ${STATUT_DOT[tooltip.statut]} bg-opacity-20`}>
                                         {STATUT_LABELS[tooltip.statut]}
                                     </span>
-                                    <button onClick={() => setTooltip(null)} className="absolute top-2 right-2 text-slate-500 hover:text-white"><X size={12} /></button>
+                                    <button onClick={() => setTooltip(null)} className="absolute top-2 right-2 text-slate-500 hover:text-slate-100"><X size={12} /></button>
                                 </div>
                             )}
                         </div>
@@ -211,16 +211,16 @@ export default function Index({ rendezVous, courriers, filtres }) {
                 </div>
                 <div className="flex items-center gap-3">
                     {/* Toggle Liste / Calendrier */}
-                    <div className="flex bg-white/5 border border-white/10 rounded-xl p-1 gap-1">
+                    <div className="flex bg-white/5 border border-white/10/5 border border-white/10 border border-white/[0.08] rounded-xl p-1 gap-1">
                         <button
                             onClick={() => setViewMode('list')}
-                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${viewMode === 'list' ? 'bg-srec-600 text-white' : 'text-slate-400 hover:text-white'}`}
+                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${viewMode === 'list' ? 'bg-srec-600 text-slate-100' : 'text-slate-500 hover:text-slate-100'}`}
                         >
                             <List size={13} /> Liste
                         </button>
                         <button
                             onClick={() => setViewMode('calendar')}
-                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${viewMode === 'calendar' ? 'bg-srec-600 text-white' : 'text-slate-400 hover:text-white'}`}
+                            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${viewMode === 'calendar' ? 'bg-srec-600 text-slate-100' : 'text-slate-500 hover:text-slate-100'}`}
                         >
                             <Calendar size={13} /> Calendrier
                         </button>
@@ -264,14 +264,14 @@ export default function Index({ rendezVous, courriers, filtres }) {
                             </div>
                         ) : (
                             rendezVous.data.map(rdv => (
-                                <div key={rdv.id} className="card-glass p-5 flex flex-col gap-4 hover:border-white/10 transition-all">
+                                <div key={rdv.id} className="card-glass p-5 flex flex-col gap-4 hover:border-white/[0.08] transition-all">
                                     <div className="flex justify-between items-start">
                                         <div className="flex items-center gap-3">
                                             <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${rdv.statut === 'realise' ? 'bg-emerald-600/15 text-emerald-400' : rdv.statut === 'annule' ? 'bg-red-600/15 text-red-400' : 'bg-blue-600/15 text-blue-400'}`}>
                                                 {rdv.statut === 'realise' ? <CheckCircle size={20} /> : <Calendar size={20} />}
                                             </div>
                                             <div>
-                                                <p className="text-sm font-semibold text-white">
+                                                <p className="text-sm font-semibold text-slate-100">
                                                     {new Date(rdv.date_heure).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}
                                                 </p>
                                                 <StatusBadge color={STATUT_COLORS[rdv.statut]} label={STATUT_LABELS[rdv.statut]} />
@@ -279,7 +279,7 @@ export default function Index({ rendezVous, courriers, filtres }) {
                                         </div>
                                     </div>
 
-                                    <div className="space-y-2 text-sm text-slate-300 bg-white/5 p-3 rounded-lg">
+                                    <div className="space-y-2 text-sm text-slate-300 bg-white/5 border border-white/10 p-3 rounded-lg">
                                         <div className="flex gap-2">
                                             <Mail size={14} className="text-slate-500 mt-0.5 shrink-0" />
                                             <span className="truncate">Courrier: <span className="font-mono text-srec-300">{rdv.courrier?.numero}</span> — {rdv.courrier?.objet}</span>

@@ -38,7 +38,7 @@ const Trigger = ({ children }) => {
 const Content = ({
     align = 'right',
     width = '48',
-    contentClasses = 'py-1 bg-white',
+    contentClasses = 'py-1 bg-white/5 border border-white/10',
     children,
 }) => {
     const { open, setOpen } = useContext(DropDownContext);

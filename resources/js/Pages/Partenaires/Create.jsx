@@ -1,6 +1,6 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowLeft, Save, ImagePlus } from 'lucide-react';
+import { ArrowLeft, ImagePlus, Save } from 'lucide-react';
 
 const TYPES = [
     { value: 'universite', label: 'Université' },
@@ -57,18 +57,18 @@ export default function Create({ source_courrier_id, nom_predefini }) {
                         {/* Identité */}
                         <div className="card-glass p-6">
                             <div className="flex items-start justify-between mb-5">
-                                <h3 className="text-sm font-semibold text-white">Identité de l'institution</h3>
+                                <h3 className="text-sm font-semibold text-slate-100">Identité de l'institution</h3>
                                 <div className="text-right">
-                                    <label className="flex flex-col items-center justify-center w-16 h-16 rounded-full border-2 border-dashed border-white/20 hover:border-srec-500/50 cursor-pointer overflow-hidden bg-white/5 transition-colors group relative">
+                                    <label className="flex flex-col items-center justify-center w-16 h-16 rounded-full border-2 border-dashed border-white/20 hover:border-srec-500/50 cursor-pointer overflow-hidden bg-white/5 border border-white/10 transition-colors group relative">
                                         {data.logo ? (
                                             <img src={URL.createObjectURL(data.logo)} alt="Preview" className="w-full h-full object-cover" />
                                         ) : (
-                                            <ImagePlus size={20} className="text-slate-400 group-hover:text-srec-400 transition-colors" />
+                                            <ImagePlus size={20} className="text-slate-500 group-hover:text-srec-400 transition-colors" />
                                         )}
                                         <input type="file" accept="image/*" className="hidden" onChange={e => setData('logo', e.target.files[0])} />
                                         {data.logo && (
                                             <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                                                <ImagePlus size={16} className="text-white" />
+                                                <ImagePlus size={16} className="text-slate-100" />
                                             </div>
                                         )}
                                     </label>
@@ -115,7 +115,7 @@ export default function Create({ source_courrier_id, nom_predefini }) {
 
                         {/* Contact */}
                         <div className="card-glass p-6">
-                            <h3 className="text-sm font-semibold text-white mb-5">Personne contact principal</h3>
+                            <h3 className="text-sm font-semibold text-slate-100 mb-5">Personne contact principal</h3>
                             <div className="grid sm:grid-cols-2 gap-4">
                                 <Field label="Nom" error={errors.contact_nom}>
                                     <input type="text" className="input" value={data.contact_nom} onChange={e => setData('contact_nom', e.target.value)} />
@@ -133,7 +133,7 @@ export default function Create({ source_courrier_id, nom_predefini }) {
                         </div>
 
                         <div className="card-glass p-6">
-                            <h3 className="text-sm font-semibold text-white mb-4">Notes</h3>
+                            <h3 className="text-sm font-semibold text-slate-100 mb-4">Notes</h3>
                             <textarea className="input resize-none" rows={4} placeholder="Informations complémentaires sur ce partenaire..." value={data.notes} onChange={e => setData('notes', e.target.value)} />
                         </div>
                     </div>
@@ -141,8 +141,8 @@ export default function Create({ source_courrier_id, nom_predefini }) {
                     {/* Actions */}
                     <div>
                         <div className="card-glass p-5 sticky top-6">
-                            <h3 className="text-sm font-semibold text-white mb-4">Enregistrement</h3>
-                            <div className="space-y-3 text-xs text-slate-400 mb-5">
+                            <h3 className="text-sm font-semibold text-slate-100 mb-4">Enregistrement</h3>
+                            <div className="space-y-3 text-xs text-slate-500 mb-5">
                                 <div className="flex justify-between"><span>Statut initial</span><span className="badge badge-green">Actif</span></div>
                                 <div className="flex justify-between"><span>Type</span><span className="text-slate-200">{TYPES.find(t => t.value === data.type)?.label}</span></div>
                                 <div className="flex justify-between"><span>Nature</span><span className="text-slate-200 capitalize">{data.nature}</span></div>

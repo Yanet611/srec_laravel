@@ -1,6 +1,6 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head } from '@inertiajs/react';
-import { Mail, Building2, Plane, Activity, BarChart3, TrendingUp, Archive as ArchiveIcon } from 'lucide-react';
+import { Activity, ArchiveIcon, BarChart3, Building2, Mail, Plane, TrendingUp } from 'lucide-react';
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend } from 'recharts';
 
 const COLORS = ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b', '#ef4444'];
@@ -12,8 +12,8 @@ export default function Index({ kpis, charts }) {
                 <Icon size={24} className={colorClass} />
             </div>
             <div>
-                <p className="text-sm font-medium text-slate-400">{title}</p>
-                <p className="text-3xl font-bold text-white mt-1">{value}</p>
+                <p className="text-sm font-medium text-slate-500">{title}</p>
+                <p className="text-3xl font-bold text-slate-100 mt-1">{value}</p>
             </div>
         </div>
     );
@@ -42,8 +42,8 @@ export default function Index({ kpis, charts }) {
                 
                 {/* Evolution des courriers */}
                 <div className="card-glass p-6">
-                    <h3 className="text-sm font-semibold text-white mb-6 flex items-center gap-2">
-                        <TrendingUp size={16} className="text-slate-400" /> Évolution des courriers (6 mois)
+                    <h3 className="text-sm font-semibold text-slate-100 mb-6 flex items-center gap-2">
+                        <TrendingUp size={16} className="text-slate-500" /> Évolution des courriers (6 mois)
                     </h3>
                     <div className="h-64 w-full">
                         {charts.evolutionCourriers.length > 0 ? (
@@ -64,8 +64,8 @@ export default function Index({ kpis, charts }) {
 
                 {/* Répartition par type de courrier */}
                 <div className="card-glass p-6">
-                    <h3 className="text-sm font-semibold text-white mb-6 flex items-center gap-2">
-                        <Mail size={16} className="text-slate-400" /> Flux de courriers
+                    <h3 className="text-sm font-semibold text-slate-100 mb-6 flex items-center gap-2">
+                        <Mail size={16} className="text-slate-500" /> Flux de courriers
                     </h3>
                     <div className="h-64 w-full">
                         {charts.courriersParType.length > 0 ? (

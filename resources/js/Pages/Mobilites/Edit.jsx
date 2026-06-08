@@ -1,6 +1,6 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowLeft, Save, Plane } from 'lucide-react';
+import { ArrowLeft, Plane, Save } from 'lucide-react';
 
 const TYPES_BENEF = [
     { value: 'etudiant',        label: 'Étudiant' },
@@ -69,7 +69,7 @@ export default function Edit({ mobilite, conventions }) {
                         <div className="w-10 h-10 rounded-xl bg-blue-600/20 flex items-center justify-center">
                             <Plane size={20} className="text-blue-400" />
                         </div>
-                        <p className="text-sm font-semibold text-white">Convention & statut</p>
+                        <p className="text-sm font-semibold text-slate-100">Convention & statut</p>
                     </div>
                     <div className="grid sm:grid-cols-2 gap-4">
                         <div className="sm:col-span-2">

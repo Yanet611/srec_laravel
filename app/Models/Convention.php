@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 class Convention extends Model
 {
@@ -130,9 +131,14 @@ class Convention extends Model
 
     public static function genererReference(): string
     {
-        $annee = now()->year;
-        $derniere = static::whereYear('created_at', $annee)->orderByDesc('id')->first();
-        $seq = $derniere ? ((int) substr($derniere->reference, -3)) + 1 : 1;
-        return sprintf('CONV-%d-%03d', $annee, $seq);
+        return DB::transaction(function () {
+            $annee = now()->year;
+            $derniere = static::whereYear('created_at', $annee)
+                ->lockForUpdate()
+                ->orderByDesc('id')
+                ->first();
+            $seq = $derniere ? ((int) substr($derniere->reference, -3)) + 1 : 1;
+            return sprintf('CONV-%d-%03d', $annee, $seq);
+        });
     }
 }

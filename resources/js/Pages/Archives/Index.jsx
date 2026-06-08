@@ -1,6 +1,6 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, router } from '@inertiajs/react';
-import { Archive, Search, FileText, Mail, Building2, CalendarDays, X } from 'lucide-react';
+import { Archive, Building2, CalendarDays, FileText, Mail, Search, X } from 'lucide-react';
 import { useState } from 'react';
 import { Pagination } from '@/Components/Ui';
 
@@ -48,7 +48,7 @@ export default function Index({ courriers, conventions, filtres }) {
             <div className="grid lg:grid-cols-2 gap-6">
                 {/* Colonne Courriers */}
                 <div className="space-y-4">
-                    <h3 className="text-sm font-semibold text-white flex items-center gap-2 uppercase tracking-wider">
+                    <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2 uppercase tracking-wider">
                         <Mail size={16} className="text-blue-400" /> Courriers Archivés
                     </h3>
                     
@@ -66,7 +66,7 @@ export default function Index({ courriers, conventions, filtres }) {
                                             <CalendarDays size={12} /> {new Date(c.updated_at).toLocaleDateString('fr-FR')}
                                         </span>
                                     </div>
-                                    <p className="text-sm font-medium text-white mb-1">{c.objet}</p>
+                                    <p className="text-sm font-medium text-slate-100 mb-1">{c.objet}</p>
                                     <div className="flex items-center gap-2 mt-3">
                                         <Link href={route('courriers.show', c.id)} className="btn-secondary text-xs py-1">Consulter</Link>
                                     </div>
@@ -79,7 +79,7 @@ export default function Index({ courriers, conventions, filtres }) {
 
                 {/* Colonne Conventions */}
                 <div className="space-y-4">
-                    <h3 className="text-sm font-semibold text-white flex items-center gap-2 uppercase tracking-wider">
+                    <h3 className="text-sm font-semibold text-slate-100 flex items-center gap-2 uppercase tracking-wider">
                         <Building2 size={16} className="text-purple-400" /> Conventions Expirées/Annulées
                     </h3>
                     
@@ -95,7 +95,7 @@ export default function Index({ courriers, conventions, filtres }) {
                                         <span className="font-mono text-xs text-srec-300 font-semibold">{c.reference}</span>
                                         <span className="badge badge-red">{c.statut}</span>
                                     </div>
-                                    <p className="text-sm font-medium text-white mb-1 line-clamp-2">{c.intitule}</p>
+                                    <p className="text-sm font-medium text-slate-100 mb-1 line-clamp-2">{c.intitule}</p>
                                     <div className="flex items-center gap-2 mt-3">
                                         <Link href={route('conventions.show', c.id)} className="btn-secondary text-xs py-1">Consulter</Link>
                                     </div>

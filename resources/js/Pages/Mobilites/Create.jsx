@@ -1,6 +1,6 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowLeft, Save, Plane } from 'lucide-react';
+import { ArrowLeft, Plane, Save } from 'lucide-react';
 
 const TYPES_BENEF = [
     { value: 'etudiant',       label: 'Étudiant' },
@@ -66,7 +66,7 @@ export default function Create({ conventions, convention_id_predefini }) {
                             <Plane size={20} className="text-blue-400" />
                         </div>
                         <div>
-                            <p className="text-sm font-semibold text-white">Convention & sens</p>
+                            <p className="text-sm font-semibold text-slate-100">Convention & sens</p>
                             <p className="text-xs text-slate-500">Associez la mobilité à une convention active</p>
                         </div>
                     </div>
@@ -77,8 +77,8 @@ export default function Create({ conventions, convention_id_predefini }) {
                                 <div className="mb-3 bg-blue-900/20 border border-blue-700/30 rounded-xl p-3 flex items-center gap-3">
                                     <Plane size={14} className="text-blue-400 flex-shrink-0" />
                                     <div>
-                                        <p className="text-xs text-slate-400">Convention liée automatiquement</p>
-                                        <p className="text-sm font-semibold text-white">{conventionLiee.reference} — {conventionLiee.intitule}</p>
+                                        <p className="text-xs text-slate-500">Convention liée automatiquement</p>
+                                        <p className="text-sm font-semibold text-slate-100">{conventionLiee.reference} — {conventionLiee.intitule}</p>
                                     </div>
                                 </div>
                             )}

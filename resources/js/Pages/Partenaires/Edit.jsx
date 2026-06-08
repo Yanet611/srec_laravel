@@ -1,6 +1,6 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowLeft, Save, ImagePlus } from 'lucide-react';
+import { ArrowLeft, ImagePlus, Save } from 'lucide-react';
 
 const Field = ({ label, error, children }) => (
     <div className="form-group">
@@ -41,20 +41,20 @@ export default function Edit({ partenaire }) {
             <div className="max-w-2xl">
                 <form onSubmit={submit} className="card-glass p-6 space-y-5">
                     <div className="flex items-start justify-between mb-5">
-                        <h3 className="text-sm font-semibold text-white">Identité & Coordonnées</h3>
+                        <h3 className="text-sm font-semibold text-slate-100">Identité & Coordonnées</h3>
                         <div className="text-right">
-                            <label className="flex flex-col items-center justify-center w-16 h-16 rounded-full border-2 border-dashed border-white/20 hover:border-srec-500/50 cursor-pointer overflow-hidden bg-white/5 transition-colors group relative">
+                            <label className="flex flex-col items-center justify-center w-16 h-16 rounded-full border-2 border-dashed border-white/20 hover:border-srec-500/50 cursor-pointer overflow-hidden bg-white/5 border border-white/10 transition-colors group relative">
                                 {data.logo ? (
                                     <img src={URL.createObjectURL(data.logo)} alt="Preview" className="w-full h-full object-cover" />
                                 ) : partenaire.logo_url ? (
                                     <img src={partenaire.logo_url} alt="Logo" className="w-full h-full object-cover" />
                                 ) : (
-                                    <ImagePlus size={20} className="text-slate-400 group-hover:text-srec-400 transition-colors" />
+                                    <ImagePlus size={20} className="text-slate-500 group-hover:text-srec-400 transition-colors" />
                                 )}
                                 <input type="file" accept="image/*" className="hidden" onChange={e => setData('logo', e.target.files[0])} />
                                 {(data.logo || partenaire.logo_url) && (
                                     <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                                        <ImagePlus size={16} className="text-white" />
+                                        <ImagePlus size={16} className="text-slate-100" />
                                     </div>
                                 )}
                             </label>

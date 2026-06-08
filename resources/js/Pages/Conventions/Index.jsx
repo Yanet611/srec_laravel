@@ -2,7 +2,7 @@ import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { StatusBadge, EmptyState, Pagination } from '@/Components/Ui';
 import { useState } from 'react';
-import { FileText, Plus, Search, Filter, X } from 'lucide-react';
+import { FileText, Filter, Plus, Search, X } from 'lucide-react';
 
 const STATUT_COLORS = {
     brouillon:'gray', soumise_directrice:'yellow', soumise_recteur:'yellow',
@@ -21,7 +21,8 @@ const STATUTS = [
 
 export default function Index({ conventions, partenaires, filtres }) {
     const { auth } = usePage().props;
-    const isRecteur = auth?.user?.roles?.[0]?.name === 'recteur';
+    const userRole = auth?.user?.roles?.[0]?.name ?? '';
+    const canCreate = ['admin', 'directrice'].includes(userRole);
     const [search, setSearch] = useState(filtres.search ?? '');
     const [statut, setStatut] = useState(filtres.statut ?? '');
     const [partenaire, setPartenaire] = useState(filtres.partenaire ?? '');
@@ -42,7 +43,7 @@ export default function Index({ conventions, partenaires, filtres }) {
                     <h2 className="page-title">Conventions</h2>
                     <p className="page-subtitle">{conventions.total} convention{conventions.total > 1 ? 's' : ''}</p>
                 </div>
-                {!isRecteur && (
+                {canCreate && (
                     <Link href={route('conventions.create')} className="btn-primary"><Plus size={15} /> Nouvelle convention</Link>
                 )}
             </div>
@@ -70,7 +71,7 @@ export default function Index({ conventions, partenaires, filtres }) {
             <div className="card-glass overflow-hidden">
                 {conventions.data.length === 0 ? (
                     <div className="p-4">
-                        <EmptyState icon={FileText} title="Aucune convention" description="Aucune convention enregistrée." action={!isRecteur && <Link href={route('conventions.create')} className="btn-primary"><Plus size={14} /> Nouvelle convention</Link>} />
+                        <EmptyState icon={FileText} title="Aucune convention" description="Aucune convention enregistrée." action={canCreate && <Link href={route('conventions.create')} className="btn-primary"><Plus size={14} /> Nouvelle convention</Link>} />
                     </div>
                 ) : (
                     <div className="overflow-x-auto">
@@ -91,9 +92,9 @@ export default function Index({ conventions, partenaires, filtres }) {
                                     <tr key={c.id}>
                                         <td><span className="font-mono text-xs text-srec-300 font-semibold">{c.reference}</span></td>
                                         <td className="max-w-xs"><p className="truncate font-medium text-slate-200">{c.intitule}</p></td>
-                                        <td className="text-slate-400 text-xs">{c.partenaire?.nom}</td>
+                                        <td className="text-slate-500 text-xs">{c.partenaire?.nom}</td>
                                         <td><span className="chip">{c.type?.replace(/_/g, ' ')}</span></td>
-                                        <td className="text-xs text-slate-400 whitespace-nowrap">
+                                        <td className="text-xs text-slate-500 whitespace-nowrap">
                                             {c.date_fin ? new Date(c.date_fin).toLocaleDateString('fr-FR') : '—'}
                                         </td>
                                         <td><StatusBadge color={STATUT_COLORS[c.statut] ?? 'gray'} label={c.statut_label ?? c.statut} /></td>

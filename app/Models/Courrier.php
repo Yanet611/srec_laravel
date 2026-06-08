@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 class Courrier extends Model
 {
@@ -23,6 +24,8 @@ class Courrier extends Model
         'archive' => 'boolean',
         'date_archivage' => 'datetime',
     ];
+
+    protected $appends = ['statut_label', 'statut_color'];
 
     // ─── Relations ───────────────────────────────────────────────────────────
 
@@ -66,11 +69,12 @@ class Courrier extends Model
             'pris_en_charge'      => 'Pris en charge',
             'rdv_planifie'        => 'RDV planifié',
             'entretien_realise'   => 'Entretien réalisé',
-            'soumis_directrice'   => 'Soumis à la Directrice',
-            'examine_directrice'  => 'Examiné (Directrice)',
-            'soumis_recteur'      => 'Soumis au Recteur',
-            'valide'              => 'Validé (Partenariat Accepté)',
-            'rejete'              => 'Rejeté par le Recteur',
+            'soumis_directrice'   => 'Chez la Directrice',
+            'examine_directrice'  => 'En cours de traitement',
+            'soumis_recteur'      => 'Chez le Recteur',
+            'analyse_recteur'     => 'En cours d\'analyse',
+            'valide'              => 'Validé',
+            'rejete'              => 'Rejeté',
             'archive'             => 'Archivé',
             default               => ucfirst($this->statut),
         };
@@ -81,7 +85,7 @@ class Courrier extends Model
         return match ($this->statut) {
             'soumis', 'recu'                  => 'blue',
             'pris_en_charge', 'rdv_planifie'  => 'orange',
-            'entretien_realise', 'examine_directrice' => 'purple',
+            'entretien_realise', 'examine_directrice', 'analyse_recteur' => 'purple',
             'soumis_directrice', 'soumis_recteur' => 'yellow',
             'valide'                          => 'green',
             'rejete'                          => 'red',
@@ -104,16 +108,21 @@ class Courrier extends Model
 
     public function scopeEnAttente($query)
     {
-        return $query->whereIn('statut', ['soumis', 'recu', 'pris_en_charge', 'soumis_directrice', 'soumis_recteur']);
+        return $query->whereIn('statut', ['soumis', 'recu', 'pris_en_charge', 'soumis_directrice', 'soumis_recteur', 'analyse_recteur']);
     }
 
     // ─── Helpers ─────────────────────────────────────────────────────────────
 
     public static function genererNumero(): string
     {
-        $annee = now()->year;
-        $derniere = static::whereYear('created_at', $annee)->orderByDesc('id')->first();
-        $seq = $derniere ? ((int) substr($derniere->numero, -3)) + 1 : 1;
-        return sprintf('SREC-%d-%03d', $annee, $seq);
+        return DB::transaction(function () {
+            $annee = now()->year;
+            $derniere = static::whereYear('created_at', $annee)
+                ->lockForUpdate()
+                ->orderByDesc('id')
+                ->first();
+            $seq = $derniere ? ((int) substr($derniere->numero, -3)) + 1 : 1;
+            return sprintf('SREC-%d-%03d', $annee, $seq);
+        });
     }
 }

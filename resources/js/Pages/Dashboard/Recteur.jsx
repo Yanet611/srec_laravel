@@ -1,10 +1,6 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link } from '@inertiajs/react';
-import {
-    CheckCircle2, FileText, Mail, Clock, TrendingUp,
-    Handshake, AlertTriangle, Users, BarChart2, Award,
-    Calendar, ArrowRight, ShieldCheck
-} from 'lucide-react';
+import { AlertTriangle, ArrowRight, Award, BarChart2, Calendar, CheckCircle2, Clock, FileText, Handshake, Mail, ShieldCheck, TrendingUp, Users } from 'lucide-react';
 
 // ─── Anneau de pourcentage ───────────────────────────────────────────────────
 function RingProgress({ pct, color = '#a78bfa', size = 80 }) {
@@ -30,9 +26,9 @@ function BarItem({ label, value, max, color = 'bg-violet-500' }) {
         <div>
             <div className="flex justify-between text-xs mb-1">
                 <span className="text-slate-300 truncate max-w-[160px]">{label}</span>
-                <span className="text-slate-400 font-mono ml-2">{value}</span>
+                <span className="text-slate-500 font-mono ml-2">{value}</span>
             </div>
-            <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
+            <div className="h-1.5 bg-white/5 border border-white/10/5 border border-white/10 rounded-full overflow-hidden">
                 <div className={`h-full ${color} rounded-full transition-all duration-700`} style={{ width: `${pct}%` }} />
             </div>
         </div>
@@ -94,7 +90,7 @@ function DonutChart({ data }) {
                     <div key={i} className="flex items-center gap-2 text-xs">
                         <span className="w-2.5 h-2.5 rounded-sm flex-shrink-0" style={{ background: COLORS[i % COLORS.length] }} />
                         <span className="text-slate-300 flex-1 truncate">{d.type}</span>
-                        <span className="text-slate-400 font-mono">{d.count}</span>
+                        <span className="text-slate-500 font-mono">{d.count}</span>
                     </div>
                 ))}
             </div>
@@ -110,8 +106,8 @@ function KpiCard({ icon: Icon, label, value, sub, color = 'text-violet-400', bg 
                 <Icon size={22} className={color} />
             </div>
             <div>
-                <p className="text-2xl font-bold text-white">{value}</p>
-                <p className="text-xs text-slate-400 mt-0.5">{label}</p>
+                <p className="text-2xl font-bold text-slate-100">{value}</p>
+                <p className="text-xs text-slate-500 mt-0.5">{label}</p>
                 {sub && <p className="text-[10px] text-slate-600 mt-0.5">{sub}</p>}
             </div>
         </div>
@@ -147,7 +143,7 @@ export default function Recteur({
                 <div className="card-glass p-5 flex items-center gap-4 col-span-1">
                     <RingProgress pct={stats.taux_validation} color="#a78bfa" size={72} />
                     <div>
-                        <p className="text-xs text-slate-400">Taux de validation</p>
+                        <p className="text-xs text-slate-500">Taux de validation</p>
                         <p className="text-[10px] text-slate-600 mt-1">Dossiers approuvés</p>
                     </div>
                 </div>
@@ -186,7 +182,7 @@ export default function Recteur({
                 <div className="lg:col-span-2 card-glass p-6">
                     <div className="flex items-center gap-2 mb-4">
                         <BarChart2 size={16} className="text-violet-400" />
-                        <h3 className="text-sm font-semibold text-white">Évolution des conventions signées</h3>
+                        <h3 className="text-sm font-semibold text-slate-100">Évolution des conventions signées</h3>
                         <span className="text-[10px] text-slate-500 ml-auto">5 dernières années</span>
                     </div>
                     <EvolutionChart data={evolutionConventions} />
@@ -196,7 +192,7 @@ export default function Recteur({
                 <div className="card-glass p-6">
                     <div className="flex items-center gap-2 mb-4">
                         <TrendingUp size={16} className="text-sky-400" />
-                        <h3 className="text-sm font-semibold text-white">Répartition courriers</h3>
+                        <h3 className="text-sm font-semibold text-slate-100">Répartition courriers</h3>
                     </div>
                     <DonutChart data={repartitionTypes} />
                 </div>
@@ -208,7 +204,7 @@ export default function Recteur({
                 <div className="card-glass p-6">
                     <div className="flex items-center gap-2 mb-5">
                         <Award size={16} className="text-amber-400" />
-                        <h3 className="text-sm font-semibold text-white">Top partenaires</h3>
+                        <h3 className="text-sm font-semibold text-slate-100">Top partenaires</h3>
                     </div>
                     {topPartenaires.length === 0 ? (
                         <p className="text-xs text-slate-500 text-center py-4">Aucune donnée</p>
@@ -231,7 +227,7 @@ export default function Recteur({
                 <div className="lg:col-span-2 card-glass overflow-hidden">
                     <div className="p-5 border-b border-white/5 flex items-center gap-2">
                         <Clock size={16} className="text-amber-400" />
-                        <h3 className="text-sm font-semibold text-white">File de décision</h3>
+                        <h3 className="text-sm font-semibold text-slate-100">File de décision</h3>
                         {fileDecision.length > 0 && (
                             <span className="badge badge-yellow ml-auto">{fileDecision.length} en attente</span>
                         )}
@@ -249,7 +245,7 @@ export default function Recteur({
                                 <Link
                                     key={i}
                                     href={`/${item.type === 'courrier' ? 'courriers' : 'conventions'}/${item.id}`}
-                                    className="flex items-center gap-4 px-5 py-4 hover:bg-white/3 transition-colors group"
+                                    className="flex items-center gap-4 px-5 py-4 hover:bg-white/5 border border-white/10/3 transition-colors group"
                                 >
                                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${item.type === 'courrier' ? 'bg-blue-600/20' : 'bg-purple-600/20'}`}>
                                         {item.type === 'courrier'
@@ -262,10 +258,10 @@ export default function Recteur({
                                             <span className="font-mono text-xs text-srec-400 font-semibold">{item.numero}</span>
                                             {item.partenaire && <span className="chip">{item.partenaire}</span>}
                                         </div>
-                                        <p className="text-sm font-medium text-white truncate mt-0.5">{item.objet}</p>
+                                        <p className="text-sm font-medium text-slate-100 truncate mt-0.5">{item.objet}</p>
                                         <p className="text-xs text-slate-500 mt-0.5">Soumis par {item.soumis_par} · {item.date}</p>
                                     </div>
-                                    <ArrowRight size={16} className="text-slate-600 group-hover:text-slate-400 transition-colors flex-shrink-0" />
+                                    <ArrowRight size={16} className="text-slate-600 group-hover:text-slate-500 transition-colors flex-shrink-0" />
                                 </Link>
                             ))}
                         </div>

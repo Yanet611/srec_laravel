@@ -56,7 +56,7 @@ class NotificationSrec extends Model
         string $priorite = 'normale',
         $entite = null
     ): static {
-        return static::create([
+        $notification = static::create([
             'destinataire_id' => $destinataireId,
             'emetteur_id'     => auth()->id(),
             'entite_type'     => $entite ? get_class($entite) : null,
@@ -67,6 +67,10 @@ class NotificationSrec extends Model
             'priorite'        => $priorite,
             'created_at'      => now(),
         ]);
+
+        event(new \App\Events\NotificationEnvoyee($notification));
+
+        return $notification;
     }
 
     public function marquerLue(): void

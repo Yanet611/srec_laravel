@@ -1,6 +1,6 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowLeft, Save, Upload, Handshake } from 'lucide-react';
+import { ArrowLeft, Handshake, Save, Upload } from 'lucide-react';
 
 const TYPES = [
     { value: 'accord_cadre',      label: 'Accord cadre' },
@@ -65,7 +65,7 @@ export default function Create({ partenaires, source_courrier_id, partenaire_id_
                                     <Handshake size={20} className="text-srec-400" />
                                 </div>
                                 <div>
-                                    <p className="text-sm font-semibold text-white">Partenaire concerné</p>
+                                    <p className="text-sm font-semibold text-slate-100">Partenaire concerné</p>
                                     <p className="text-xs text-slate-500">Sélectionnez le partenaire de cette convention</p>
                                 </div>
                             </div>
@@ -76,8 +76,8 @@ export default function Create({ partenaires, source_courrier_id, partenaire_id_
                                         <Handshake size={14} className="text-srec-400" />
                                     </div>
                                     <div>
-                                        <p className="text-xs text-slate-400">Partenaire lié automatiquement</p>
-                                        <p className="text-sm font-semibold text-white">{selected.nom}</p>
+                                        <p className="text-xs text-slate-500">Partenaire lié automatiquement</p>
+                                        <p className="text-sm font-semibold text-slate-100">{selected.nom}</p>
                                     </div>
                                 </div>
                             )}
@@ -98,7 +98,7 @@ export default function Create({ partenaires, source_courrier_id, partenaire_id_
                                 <div className="mt-3 flex items-center gap-3 p-3 bg-srec-950/50 rounded-xl border border-srec-800/40">
                                     <div className="w-9 h-9 rounded-lg bg-srec-700/30 flex items-center justify-center text-lg"><Handshake size={18} className="text-srec-400" /></div>
                                     <div>
-                                        <p className="text-sm font-semibold text-white">{selected.nom}</p>
+                                        <p className="text-sm font-semibold text-slate-100">{selected.nom}</p>
                                         <p className="text-xs text-slate-500">{selected.pays}</p>
                                     </div>
                                 </div>
@@ -107,7 +107,7 @@ export default function Create({ partenaires, source_courrier_id, partenaire_id_
 
                         {/* Identification */}
                         <div className="card-glass p-6">
-                            <h3 className="text-sm font-semibold text-white mb-5">Identification</h3>
+                            <h3 className="text-sm font-semibold text-slate-100 mb-5">Identification</h3>
                             <div className="space-y-4">
                                 <Field label="Intitulé de la convention" error={errors.intitule} required>
                                     <input type="text" className="input" placeholder="Ex: Accord de coopération scientifique et pédagogique" value={data.intitule} onChange={e => setData('intitule', e.target.value)} />
@@ -140,7 +140,7 @@ export default function Create({ partenaires, source_courrier_id, partenaire_id_
 
                         {/* Description */}
                         <div className="card-glass p-6">
-                            <h3 className="text-sm font-semibold text-white mb-4">Description</h3>
+                            <h3 className="text-sm font-semibold text-slate-100 mb-4">Description</h3>
                             <textarea className="input resize-none" rows={5} placeholder="Décrivez les objectifs et le périmètre de cette convention..." value={data.description} onChange={e => setData('description', e.target.value)} />
                         </div>
                     </div>
@@ -148,7 +148,7 @@ export default function Create({ partenaires, source_courrier_id, partenaire_id_
                     {/* Panneau latéral */}
                     <div className="space-y-4">
                         <div className="card-glass p-5">
-                            <h3 className="text-sm font-semibold text-white mb-4">Document PDF</h3>
+                            <h3 className="text-sm font-semibold text-slate-100 mb-4">Document PDF</h3>
                             <label className="flex flex-col items-center gap-3 p-5 border-2 border-dashed border-white/15 rounded-xl hover:border-srec-500/40 cursor-pointer transition-colors group">
                                 <Upload size={22} className="text-slate-600 group-hover:text-srec-400 transition-colors" />
                                 <div className="text-center">
@@ -161,8 +161,8 @@ export default function Create({ partenaires, source_courrier_id, partenaire_id_
                         </div>
 
                         <div className="card-glass p-5">
-                            <h3 className="text-sm font-semibold text-white mb-3">Résumé</h3>
-                            <div className="space-y-2 text-xs text-slate-400 mb-5">
+                            <h3 className="text-sm font-semibold text-slate-100 mb-3">Résumé</h3>
+                            <div className="space-y-2 text-xs text-slate-500 mb-5">
                                 <div className="flex justify-between"><span>Statut initial</span><span className="badge badge-gray">Brouillon</span></div>
                                 <div className="flex justify-between"><span>Type</span><span className="text-slate-200">{TYPES.find(t => t.value === data.type)?.label}</span></div>
                                 <div className="flex justify-between"><span>Reconductible</span><span className="text-slate-200">{data.reconductible ? 'Oui' : 'Non'}</span></div>

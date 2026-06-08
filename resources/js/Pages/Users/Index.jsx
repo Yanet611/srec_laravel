@@ -1,11 +1,8 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, router } from '@inertiajs/react';
-import { EmptyState, Pagination } from '@/Components/Ui';
+import { EmptyState, Pagination, ConfirmModal } from '@/Components/Ui';
 import { useState } from 'react';
-import {
-    Users, Plus, Search, Filter, X, User,
-    ShieldCheck, Crown, Edit, ToggleLeft, ToggleRight, Trash2
-} from 'lucide-react';
+import { Crown, Edit, Filter, Plus, Search, ShieldCheck, ToggleLeft, ToggleRight, Trash2, User, Users, X } from 'lucide-react';
 
 const ROLE_META = {
     admin:       { color: 'text-red-400',     bg: 'bg-red-600/10',     label: 'Administrateur',  icon: ShieldCheck },
@@ -17,6 +14,7 @@ const ROLE_META = {
 export default function Index({ users, roles, filtres }) {
     const [search, setSearch] = useState(filtres.search ?? '');
     const [role,   setRole]   = useState(filtres.role ?? '');
+    const [userToDelete, setUserToDelete] = useState(null);
 
     const applyFilters = (extra = {}) =>
         router.get(route('users.index'), {
@@ -80,31 +78,27 @@ export default function Index({ users, roles, filtres }) {
                 <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
                     {users.data.map(u => {
                         const primaryRole = u.roles?.[0]?.name;
-                        const meta = ROLE_META[primaryRole] ?? { color: 'text-slate-400', bg: 'bg-slate-600/10', label: 'Utilisateur', icon: User };
+                        const meta = ROLE_META[primaryRole] ?? { color: 'text-slate-500', bg: 'bg-slate-600/10', label: 'Utilisateur', icon: User };
                         const RoleIcon = meta.icon;
                         return (
                             <div key={u.id} className="card-glass p-5 flex flex-col gap-4">
                                 {/* Top row */}
                                 <div className="flex items-start justify-between">
                                     <div className="flex items-center gap-3">
-                                        <div className={`w-11 h-11 rounded-full overflow-hidden ${meta.bg} flex items-center justify-center flex-shrink-0 border border-white/10 p-[2px]`}>
+                                        <div className={`w-11 h-11 rounded-full overflow-hidden ${meta.bg} flex items-center justify-center flex-shrink-0 border border-white/[0.08] p-[2px]`}>
                                             <img src={u.avatar_url} alt={u.name} className="w-full h-full rounded-full object-cover" />
                                         </div>
                                         <div className="min-w-0">
-                                            <p className="font-semibold text-white text-sm truncate">{u.name}</p>
+                                            <p className="font-semibold text-slate-100 text-sm truncate">{u.name}</p>
                                             <p className="text-xs text-slate-500 truncate">{u.email}</p>
                                         </div>
                                     </div>
                                     <div className="flex gap-1">
-                                        <Link href={route('users.edit', u.id)} className="btn-ghost text-xs py-1 px-2 flex-shrink-0 text-slate-400 hover:text-white">
+                                        <Link href={route('users.edit', u.id)} className="btn-ghost text-xs py-1 px-2 flex-shrink-0 text-slate-500 hover:text-slate-100">
                                             <Edit size={14} />
                                         </Link>
                                         <button 
-                                            onClick={() => {
-                                                if (confirm('Voulez-vous vraiment supprimer cet utilisateur ?')) {
-                                                    router.delete(route('users.destroy', u.id));
-                                                }
-                                            }}
+                                            onClick={() => setUserToDelete(u)}
                                             className="btn-ghost text-xs py-1 px-2 flex-shrink-0 text-red-400 hover:text-red-300 hover:bg-red-500/10"
                                             title="Supprimer"
                                         >
@@ -138,6 +132,17 @@ export default function Index({ users, roles, filtres }) {
                 </div>
             )}
             <div className="mt-4"><Pagination links={users.links} /></div>
+            <ConfirmModal
+                open={!!userToDelete}
+                onClose={() => setUserToDelete(null)}
+                title="Supprimer l'utilisateur"
+                message={`Voulez-vous vraiment supprimer l'utilisateur ${userToDelete?.name} ?`}
+                confirmText="Supprimer"
+                danger={true}
+                onConfirm={() => {
+                    router.delete(route('users.destroy', userToDelete?.id));
+                }}
+            />
         </AppLayout>
     );
 }

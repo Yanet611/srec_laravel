@@ -2,7 +2,7 @@ import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import { StatusBadge, EmptyState, Pagination } from '@/Components/Ui';
 import { useState } from 'react';
-import { Plane, Plus, Search, Filter, X, ArrowDownLeft, ArrowUpRight, CalendarDays, Globe, User } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, CalendarDays, Filter, Globe, Plane, Plus, Search, User, X } from 'lucide-react';
 
 const STATUT_COLORS = {
     en_attente: 'yellow', approuvee: 'green', en_cours: 'orange', realisee: 'blue', annulee: 'red',
@@ -110,8 +110,8 @@ export default function Index({ mobilites, conventions, filtres }) {
                                         <td><span className="font-mono text-xs text-srec-300 font-semibold">{m.reference}</span></td>
                                         <td>
                                             <div className="flex items-center gap-2">
-                                                <div className="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center flex-shrink-0">
-                                                    <User size={12} className="text-slate-400" />
+                                                <div className="w-7 h-7 rounded-full bg-white/5 border border-white/10/5 border border-white/10 flex items-center justify-center flex-shrink-0">
+                                                    <User size={12} className="text-slate-500" />
                                                 </div>
                                                 <p className="font-medium text-slate-200 text-sm">{m.nom_beneficiaire}</p>
                                             </div>
@@ -124,13 +124,13 @@ export default function Index({ mobilites, conventions, filtres }) {
                                             )}
                                         </td>
                                         <td><span className="chip">{BENEFICIAIRE_LABELS[m.type_beneficiaire]}</span></td>
-                                        <td className="text-slate-400 text-xs">
+                                        <td className="text-slate-500 text-xs">
                                             <div className="flex items-center gap-1">
                                                 <Globe size={11} />
                                                 {m.pays_destination}
                                             </div>
                                         </td>
-                                        <td className="text-xs text-slate-400 whitespace-nowrap">
+                                        <td className="text-xs text-slate-500 whitespace-nowrap">
                                             <div className="flex items-center gap-1">
                                                 <CalendarDays size={11} />
                                                 {new Date(m.date_depart).toLocaleDateString('fr-FR')}

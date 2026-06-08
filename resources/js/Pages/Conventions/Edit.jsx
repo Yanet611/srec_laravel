@@ -1,6 +1,6 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowLeft, Save, Upload, Handshake } from 'lucide-react';
+import { ArrowLeft, Handshake, Save, Upload } from 'lucide-react';
 
 const TYPES = [
     { value: 'accord_cadre',      label: 'Accord cadre' },
@@ -60,7 +60,7 @@ export default function Edit({ convention, partenaires }) {
                                     <Handshake size={20} className="text-srec-400" />
                                 </div>
                                 <div>
-                                    <p className="text-sm font-semibold text-white">Partenaire concerné</p>
+                                    <p className="text-sm font-semibold text-slate-100">Partenaire concerné</p>
                                     <p className="text-xs text-slate-500">Le partenaire ne peut pas être modifié après création.</p>
                                 </div>
                             </div>
@@ -71,8 +71,8 @@ export default function Edit({ convention, partenaires }) {
                                         <Handshake size={14} className="text-srec-400" />
                                     </div>
                                     <div>
-                                        <p className="text-sm font-semibold text-white">{selected.nom}</p>
-                                        <p className="text-xs text-slate-400">{selected.pays}</p>
+                                        <p className="text-sm font-semibold text-slate-100">{selected.nom}</p>
+                                        <p className="text-xs text-slate-500">{selected.pays}</p>
                                     </div>
                                 </div>
                             )}
@@ -80,7 +80,7 @@ export default function Edit({ convention, partenaires }) {
 
                         {/* Identification */}
                         <div className="card-glass p-6">
-                            <h3 className="text-sm font-semibold text-white mb-5">Identification</h3>
+                            <h3 className="text-sm font-semibold text-slate-100 mb-5">Identification</h3>
                             <div className="space-y-4">
                                 <Field label="Intitulé de la convention" error={errors.intitule} required>
                                     <input type="text" className="input" placeholder="Ex: Accord de coopération scientifique et pédagogique" value={data.intitule} onChange={e => setData('intitule', e.target.value)} />
@@ -113,7 +113,7 @@ export default function Edit({ convention, partenaires }) {
 
                         {/* Description */}
                         <div className="card-glass p-6">
-                            <h3 className="text-sm font-semibold text-white mb-4">Description</h3>
+                            <h3 className="text-sm font-semibold text-slate-100 mb-4">Description</h3>
                             <textarea className="input resize-none" rows={5} placeholder="Décrivez les objectifs et le périmètre de cette convention..." value={data.description} onChange={e => setData('description', e.target.value)} />
                         </div>
                     </div>
@@ -121,11 +121,11 @@ export default function Edit({ convention, partenaires }) {
                     {/* Panneau latéral */}
                     <div className="space-y-4">
                         <div className="card-glass p-5">
-                            <h3 className="text-sm font-semibold text-white mb-4">Document PDF</h3>
+                            <h3 className="text-sm font-semibold text-slate-100 mb-4">Document PDF</h3>
                             
                             {convention.document_pdf && (
-                                <div className="mb-4 p-3 bg-white/5 rounded-lg border border-white/10 text-xs">
-                                    <p className="text-slate-400 mb-2">Document actuel :</p>
+                                <div className="mb-4 p-3 bg-white/5 border border-white/10/5 border border-white/10 rounded-lg border border-white/[0.08] text-xs">
+                                    <p className="text-slate-500 mb-2">Document actuel :</p>
                                     <a href={`/storage/${convention.document_pdf}`} target="_blank" rel="noreferrer" className="text-blue-400 hover:underline break-all">
                                         Voir le document existant
                                     </a>
@@ -145,7 +145,7 @@ export default function Edit({ convention, partenaires }) {
                         </div>
 
                         <div className="card-glass p-5">
-                            <h3 className="text-sm font-semibold text-white mb-3">Sauvegarde</h3>
+                            <h3 className="text-sm font-semibold text-slate-100 mb-3">Sauvegarde</h3>
                             <button type="submit" disabled={processing} className="btn-primary w-full justify-center">
                                 <Save size={15} /> {processing ? 'Mise à jour...' : 'Enregistrer les modifications'}
                             </button>

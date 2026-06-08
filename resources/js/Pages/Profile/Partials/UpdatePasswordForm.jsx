@@ -32,7 +32,7 @@ export default function UpdatePasswordForm({ className = '' }) {
 
     return (
         <section className={className}>
-            <p className="text-sm text-slate-400 mb-6">
+            <p className="text-sm text-slate-500 mb-6">
                 Assurez-vous que votre compte utilise un mot de passe long et aléatoire pour rester sécurisé.
             </p>
 

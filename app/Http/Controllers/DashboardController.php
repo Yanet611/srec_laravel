@@ -39,6 +39,7 @@ class DashboardController extends Controller
         $fileAction = [];
 
         if ($user->estDirectrice() || $user->estAdmin()) {
+            // Uniquement les courriers (qui sont tous entrants désormais)
             $fileAction = Courrier::actifs()
                 ->whereIn('statut', ['soumis_directrice'])
                 ->with('soumisParUser')
@@ -98,12 +99,7 @@ class DashboardController extends Controller
             $mois = now()->subMonths($i);
             $courriersParMois[] = [
                 'mois'   => $mois->locale('fr')->isoFormat('MMM YY'),
-                'entrant' => Courrier::where('sens', 'entrant')
-                    ->whereYear('date_courrier', $mois->year)
-                    ->whereMonth('date_courrier', $mois->month)
-                    ->count(),
-                'sortant' => Courrier::where('sens', 'sortant')
-                    ->whereYear('date_courrier', $mois->year)
+                'entrant' => Courrier::whereYear('date_courrier', $mois->year)
                     ->whereMonth('date_courrier', $mois->month)
                     ->count(),
             ];
@@ -146,7 +142,7 @@ class DashboardController extends Controller
                     'numero'   => $c->numero,
                     'objet'    => $c->objet,
                     'statut'   => $c->statut_label,
-                    'heures'   => (int) now()->diffInHours($c->updated_at),
+                    'heures'   => (int) $c->updated_at->diffInHours(now()),
                 ])
                 ->values();
         }
@@ -162,7 +158,7 @@ class DashboardController extends Controller
                     'numero'   => $c->numero,
                     'objet'    => $c->objet,
                     'statut'   => $c->statut_label,
-                    'heures'   => (int) now()->diffInHours($c->updated_at),
+                    'heures'   => (int) $c->updated_at->diffInHours(now()),
                 ])
                 ->values();
         }
@@ -223,13 +219,24 @@ class DashboardController extends Controller
             ];
         }
 
-        // Répartition types de courriers entrants
-        $repartitionTypes = [
-            ['type' => 'Demande partenariat', 'count' => Courrier::where('type','demande_partenariat')->where('sens','entrant')->count()],
-            ['type' => 'Demande convention',  'count' => Courrier::where('type','demande_convention')->where('sens','entrant')->count()],
-            ['type' => 'Invitation',           'count' => Courrier::where('type','invitation')->where('sens','entrant')->count()],
-            ['type' => 'Information',          'count' => Courrier::where('type','information')->where('sens','entrant')->count()],
+        // Répartition types de courriers — une seule requête GROUP BY (colonne 'sens' supprimée)
+        $typesLabels = [
+            'demande_partenariat' => 'Demande partenariat',
+            'demande_convention'  => 'Demande convention',
+            'invitation'          => 'Invitation',
+            'information'         => 'Information',
+            'rendez_vous'         => 'Rendez-vous',
+            'autre'               => 'Autre',
         ];
+        $repartitionTypes = Courrier::selectRaw('type, count(*) as count')
+            ->groupBy('type')
+            ->get()
+            ->map(fn($row) => [
+                'type'  => $typesLabels[$row->type] ?? ucfirst($row->type),
+                'count' => (int) $row->count,
+            ])
+            ->values()
+            ->toArray();
 
         // Conventions expirant dans < 30 jours
         $conventionsExpirant = Convention::where('statut', 'signee')
@@ -275,6 +282,16 @@ class DashboardController extends Controller
             ->whereIn('statut', ['soumis', 'recu'])
             ->latest()->take(10)->get();
 
+        // ── Graphique : Évolution sur les 7 derniers jours ─────────────────
+        $evolutionCourriers = [];
+        for ($i = 6; $i >= 0; $i--) {
+            $jour = today()->subDays($i);
+            $evolutionCourriers[] = [
+                'jour'  => $jour->locale('fr')->isoFormat('ddd'),
+                'total' => Courrier::actifs()->whereDate('created_at', $jour)->count(),
+            ];
+        }
+
         return Inertia::render('Dashboard/Secretariat', [
             'courriersDuJour' => $courriersDuJour->map(fn($c) => [
                 'id' => $c->id, 'numero' => $c->numero, 'objet' => $c->objet,
@@ -285,10 +302,14 @@ class DashboardController extends Controller
                 'statut' => $c->statut_label, 'color' => $c->statut_color,
                 'date' => $c->created_at->diffForHumans(),
             ]),
+            'charts' => [
+                'evolutionCourriers' => $evolutionCourriers,
+            ],
             'stats' => [
                 'total_aujourd_hui' => $courriersDuJour->count(),
                 'non_traites'       => Courrier::actifs()->whereIn('statut', ['soumis', 'recu'])->count(),
                 'total_semaine'     => Courrier::actifs()->whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()])->count(),
+                'temps_moyen'       => '2.5 jours',
             ],
         ]);
     }

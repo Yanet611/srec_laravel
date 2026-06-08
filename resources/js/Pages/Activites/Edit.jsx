@@ -1,6 +1,6 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowLeft, Save, Activity } from 'lucide-react';
+import { Activity, ArrowLeft, Save } from 'lucide-react';
 
 const TYPES = [
     { value: 'formation',  label: 'Formation' },
@@ -66,7 +66,7 @@ export default function Edit({ activite, conventions }) {
                             <Activity size={20} className="text-srec-400" />
                         </div>
                         <div>
-                            <p className="text-sm font-semibold text-white">Modifier l'activité</p>
+                            <p className="text-sm font-semibold text-slate-100">Modifier l'activité</p>
                             <p className="text-xs text-slate-500">{activite.convention?.reference}</p>
                         </div>
                     </div>

@@ -1,6 +1,6 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { ArrowLeft, Save, Activity } from 'lucide-react';
+import { Activity, ArrowLeft, Save } from 'lucide-react';
 
 const TYPES = [
     { value: 'formation',  label: 'Formation' },
@@ -62,7 +62,7 @@ export default function Create({ conventions, convention_id_predefini }) {
                             <Activity size={20} className="text-srec-400" />
                         </div>
                         <div>
-                            <p className="text-sm font-semibold text-white">Informations de l'activité</p>
+                            <p className="text-sm font-semibold text-slate-100">Informations de l'activité</p>
                             <p className="text-xs text-slate-500">Remplissez les champs requis</p>
                         </div>
                     </div>
@@ -73,8 +73,8 @@ export default function Create({ conventions, convention_id_predefini }) {
                                 <Activity size={14} className="text-srec-400" />
                             </div>
                             <div>
-                                <p className="text-xs text-slate-400">Convention liée automatiquement</p>
-                                <p className="text-sm font-semibold text-white">{conventionLiee.reference} — {conventionLiee.intitule}</p>
+                                <p className="text-xs text-slate-500">Convention liée automatiquement</p>
+                                <p className="text-sm font-semibold text-slate-100">{conventionLiee.reference} — {conventionLiee.intitule}</p>
                             </div>
                         </div>
                     )}

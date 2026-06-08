@@ -38,7 +38,7 @@ export default function DeleteUserForm({ className = '' }) {
 
     return (
         <section className={className}>
-            <p className="text-sm text-slate-400 mb-6">
+            <p className="text-sm text-slate-500 mb-6">
                 Une fois votre compte supprimé, toutes ses ressources et données seront effacées de manière permanente.
                 Veuillez télécharger toutes les données ou informations que vous souhaitez conserver avant de supprimer votre compte.
             </p>
@@ -48,16 +48,16 @@ export default function DeleteUserForm({ className = '' }) {
             </button>
 
             {confirmingUserDeletion && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-                    <div className="card-glass w-full max-w-lg p-6 animate-slide-up border border-red-500/20 shadow-[0_0_30px_rgba(239,68,68,0.15)]">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60  p-4">
+                    <div className="card-glass w-full max-w-lg p-6 animate- border border-red-500/20 shadow-[0_0_30px_rgba(239,68,68,0.15)]">
                         <div className="flex items-center justify-between mb-5">
-                            <h3 className="text-lg font-semibold text-white">Êtes-vous sûr de vouloir supprimer votre compte ?</h3>
-                            <button onClick={closeModal} className="text-slate-400 hover:text-white">
+                            <h3 className="text-lg font-semibold text-slate-100">Êtes-vous sûr de vouloir supprimer votre compte ?</h3>
+                            <button onClick={closeModal} className="text-slate-500 hover:text-slate-100">
                                 <X size={20} />
                             </button>
                         </div>
                         
-                        <p className="text-sm text-slate-400 mb-6">
+                        <p className="text-sm text-slate-500 mb-6">
                             Une fois votre compte supprimé, toutes ses données seront effacées de manière permanente. 
                             Veuillez entrer votre mot de passe pour confirmer que vous souhaitez supprimer définitivement votre compte.
                         </p>
@@ -82,7 +82,7 @@ export default function DeleteUserForm({ className = '' }) {
                                 <button type="button" onClick={closeModal} className="btn-secondary">
                                     Annuler
                                 </button>
-                                <button type="submit" disabled={processing} className="px-4 py-2 bg-red-600 text-white text-sm font-medium rounded-lg hover:bg-red-500 transition-colors disabled:opacity-50">
+                                <button type="submit" disabled={processing} className="px-4 py-2 bg-red-600 text-slate-100 text-sm font-medium rounded-lg hover:bg-red-500 transition-colors disabled:opacity-50">
                                     {processing ? 'Suppression...' : 'Supprimer le compte'}
                                 </button>
                             </div>
